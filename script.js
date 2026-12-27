@@ -24,6 +24,12 @@ document.querySelectorAll('nav a:not(.logo)').forEach(function (link) {
 const ACCESS_KEY = 'e5080336-7913-41f9-820d-685318756f98';
 
 const form = document.querySelector('#booking-form');
+const note = document.querySelector('#form-result');
+
+function showNote(text) {
+  note.textContent = text;
+  note.style.display = 'block';
+}
 
 form.addEventListener('submit', function (e) {
   e.preventDefault();
@@ -31,6 +37,8 @@ form.addEventListener('submit', function (e) {
   const name = form.querySelector('input[type="text"]').value;
   const phone = form.querySelector('input[type="tel"]').value;
   const task = form.querySelector('textarea') ? form.querySelector('textarea').value : '';
+
+  showNote('Отправляем...');
 
   fetch('https://api.web3forms.com/submit', {
     method: 'POST',
@@ -47,12 +55,12 @@ form.addEventListener('submit', function (e) {
   .then(function (data) {
     if (data.success) {
       form.reset();
-      // прежний блок со «Спасибо, ...» переноси сюда
+      showNote('Спасибо, ' + name + '! Мы позвоним вам по номеру ' + phone + '.');
     } else {
-      alert('Не удалось отправить, позвоните нам по телефону');
+      showNote('Не удалось отправить заявку. Позвоните нам: +7 (929) 042-37-52');
     }
   })
   .catch(function () {
-    alert('Нет связи, позвоните нам по телефону');
+    showNote('Нет связи. Позвоните нам: +7 (929) 042-37-52');
   });
 });
