@@ -1,26 +1,3 @@
-const form = document.querySelector('#booking-form');
-const result = document.querySelector('#form-result');
-
-if (form) {
-  form.addEventListener('submit', function (event) {
-    event.preventDefault();
-
-    const name = form.querySelector('#name').value;
-    const phone = form.querySelector('#phone').value;
-
-    result.textContent = `Спасибо, ${name}! Мы позвоним вам по номеру ${phone}.`;
-    result.style.display = 'block';
-    form.reset();
-  });
-}
-
-const currentPage = location.pathname.split('/').pop() || 'index.html';
-
-document.querySelectorAll('nav a:not(.logo)').forEach(function (link) {
-  if (link.getAttribute('href') === currentPage) {
-    link.classList.add('active');
-  }
-});
 const ACCESS_KEY = 'e5080336-7913-41f9-820d-685318756f98';
 
 const form = document.querySelector('#booking-form');
@@ -34,9 +11,9 @@ function showNote(text) {
 form.addEventListener('submit', function (e) {
   e.preventDefault();
 
-  const name = form.querySelector('input[type="text"]').value;
-  const phone = form.querySelector('input[type="tel"]').value;
-  const task = form.querySelector('textarea') ? form.querySelector('textarea').value : '';
+  const name = form.querySelector('#name').value;
+  const phone = form.querySelector('#phone').value;
+  const task = form.querySelector('#task') ? form.querySelector('#task').value : '';
 
   showNote('Отправляем...');
 
@@ -63,4 +40,12 @@ form.addEventListener('submit', function (e) {
   .catch(function () {
     showNote('Нет связи. Позвоните нам: +7 (929) 042-37-52');
   });
+});
+
+const currentPage = location.pathname.split('/').pop() || 'index.html';
+
+document.querySelectorAll('nav a:not(.logo)').forEach(function (link) {
+  if (link.getAttribute('href') === currentPage) {
+    link.classList.add('active');
+  }
 });
