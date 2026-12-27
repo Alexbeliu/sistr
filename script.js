@@ -21,3 +21,38 @@ document.querySelectorAll('nav a:not(.logo)').forEach(function (link) {
     link.classList.add('active');
   }
 });
+const ACCESS_KEY = 'e5080336-7913-41f9-820d-685318756f98';
+
+const form = document.querySelector('#booking-form');
+
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+
+  const name = form.querySelector('input[type="text"]').value;
+  const phone = form.querySelector('input[type="tel"]').value;
+  const task = form.querySelector('textarea') ? form.querySelector('textarea').value : '';
+
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      access_key: ACCESS_KEY,
+      subject: 'Заявка с сайта',
+      name: name,
+      phone: phone,
+      message: task
+    })
+  })
+  .then(function (res) { return res.json(); })
+  .then(function (data) {
+    if (data.success) {
+      form.reset();
+      // прежний блок со «Спасибо, ...» переноси сюда
+    } else {
+      alert('Не удалось отправить, позвоните нам по телефону');
+    }
+  })
+  .catch(function () {
+    alert('Нет связи, позвоните нам по телефону');
+  });
+});
