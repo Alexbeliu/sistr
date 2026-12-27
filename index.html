@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Название - фотошоп и видеомонтаж</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="icon" href="favicon.png">    
+    </head>
+    <body>
+
+        <nav>
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Логотип">
+            </a>
+            <a href="index.html">Главная</a>
+            <a href="services.html">Услуги</a>
+            <a href="portfolio.html">Портфолио</a>
+            <a href="index.html#contacts">Контакты</a>
+        </nav>
+        <header class="hero">
+            <h1>Название</h1>
+            <p>Фотошоп, видеомонтаж и дизайн для вашего бизнеса</p>
+            <a href="#contacts" class="btn">Заказать</a>
+        </header>
+
+        <section id="about">
+            <h2>Обо мне</h2>
+            <div class="about-inner">
+                <p>Короткий текст: чем занимаюсь, сколько уже делаю, чем полезна клиенту.</p>
+            </div>
+        </section>
+
+        <section id="contents">
+            <h2>Контакты</h2>
+            <p class="phone"><a href="tel:+79290423752">+7 (929) 042-37-52</a></p>
+            <p><a href="#">Telegram</a> . <a href="#">WhatsApp</a></p>
+
+            <form id="booking-form">
+                <label for="name">Ваше имя</label>
+                <input type="text" id="name" name="name" placeholder="Имя" required>
+
+                <label for="phone">Телефон</label>
+                <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+
+                <label for="task">Что нужно сделать</label>
+                <textarea id="task" name="task" placeholder="Например: смонтировать reels"></textarea>
+
+                <button type="submit">Отправить заявку</button>           
+            </form>
+            <p id="form-result" style="display: none; color: #8b6f5c; font-weight: bold;"></p>
+        </section>
+
+        <script src="script.js"></script>
+    </body>
+</html>
