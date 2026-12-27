@@ -37,9 +37,10 @@ form.addEventListener('submit', function (e) {
       showNote('Не удалось отправить заявку. Позвоните нам: +7 (929) 042-37-52');
     }
   })
-  .catch(function () {
-    showNote('Нет связи. Позвоните нам: +7 (929) 042-37-52');
-  });
+  .catch(function (err) {
+  console.error('Ошибка отправки:', err);
+  showNote('Нет связи. Позвоните нам: +7 (929) 042-37-52');
+});
 });
 
 const currentPage = location.pathname.split('/').pop() || 'index.html';
